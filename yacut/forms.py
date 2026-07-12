@@ -1,0 +1,42 @@
+from flask_wtf import FlaskForm
+from flask_wtf.file import FileAllowed, MultipleFileField
+from wtforms import StringField, URLField, SubmitField
+from wtforms.validators import InputRequired, Length, Optional, Regexp
+
+
+class MainPageForm(FlaskForm):
+    """Описывает форму главной страницы."""
+
+    original_link = URLField(
+        'Добавьте ссылку',
+        validators=[Length(1, 2048), Optional()]
+    )
+    custom_id = StringField(
+        'Ваша короткая ссылка',
+        validators=[
+            Length(1, 16),
+            Optional(),
+            Regexp(
+                r'^[A-Za-z0-9]+$',
+                message='Допустимы только латинские буквы и цифры'
+            )
+        ]
+    )
+
+
+class UploadPageForm(FlaskForm):
+    """Описывает форму загрузки файлов."""
+
+    files = MultipleFileField(
+        validators=[
+            InputRequired(message='Выберите хотя бы один файл!'),
+            FileAllowed(
+                ['jpg', 'jpeg', 'png', 'gif', 'bmp'],
+                message=(
+                    'Выберите файлы с расширением '
+                    '.jpg, .jpeg, .png, .gif или .bmp'
+                )
+            )
+        ]
+    )
+    submit = SubmitField('Добавить')

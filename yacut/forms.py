@@ -1,7 +1,9 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileAllowed, MultipleFileField
 from wtforms import StringField, URLField, SubmitField
-from wtforms.validators import InputRequired, Length, Optional, Regexp
+from wtforms.validators import (
+    InputRequired, Length, Optional, Regexp, ValidationError
+)
 
 
 class MainPageForm(FlaskForm):
@@ -22,6 +24,13 @@ class MainPageForm(FlaskForm):
             )
         ]
     )
+
+    def validate_custom_id(self, field):
+        """Проверяет зарезервированные имена."""
+        if field.data and field.data.lower() in ('files', 'api', 'admin'):
+            raise ValidationError(
+                'Предложенный вариант короткой ссылки уже существует.'
+            )
 
 
 class UploadPageForm(FlaskForm):

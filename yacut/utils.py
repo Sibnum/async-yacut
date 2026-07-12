@@ -28,7 +28,7 @@ def upload_to_yandex_disk(file):
     response.raise_for_status()
     upload_url = response.json()['href']
 
-    requests.put(upload_url, files={'file': file})
+    requests.put(upload_url, data=file.stream)
 
     response = requests.get(
         'https://cloud-api.yandex.net/v1/disk/resources/download',

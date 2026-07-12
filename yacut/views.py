@@ -1,4 +1,5 @@
-from flask import render_template, flash
+from flask import render_template, flash, abort, redirect
+from http import HTTPStatus
 
 from yacut.forms import MainPageForm, UploadPageForm
 from yacut.models import URLMap
@@ -13,13 +14,13 @@ def index_view():
     if form.validate_on_submit():
         short = form.custom_id.data or get_unique_short_id()
         if URLMap.query.filter_by(short=short).first() is not None:
-            flash('Такой вариант ссылки уже существует!')
+            flash('Предложенный вариант короткой ссылки уже существует.')
             return render_template('index.html', form=form)
         url_map = URLMap(original=form.original_link.data, short=short)
         db.session.add(url_map)
         db.session.commit()
         return render_template('index.html', form=form, url_map=url_map)
-    return render_template('inde1x.html', form=form)
+    return render_template('index.html', form=form)
 
 
 @app.route('/files', methods=['GET', 'POST'])
@@ -47,3 +48,12 @@ def files_upload_view():
         db.session.commit()
         return render_template('files.html', form=form, results=upload_results)
     return render_template('files.html', form=form)
+
+
+@app.route('/<string:short>')
+def redirect_view(short):
+    """Перенаправляет по короткой ссылке на оригинальный URL."""
+    url_map = URLMap.query.filter_by(short=short).first()
+    if url_map is None:
+        abort(HTTPStatus.NOT_FOUND)
+    return redirect(url_map.original, code=HTTPStatus.FOUND)

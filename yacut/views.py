@@ -2,7 +2,7 @@ from flask import render_template, flash
 
 from yacut.forms import MainPageForm, UploadPageForm
 from yacut.models import URLMap
-from yacut.utils import get_unique_short_id
+from yacut.utils import get_unique_short_id, upload_to_yandex_disk
 from yacut import app, db
 
 

@@ -23,6 +23,27 @@ def index_view():
 
 
 @app.route('/files', methods=['GET', 'POST'])
-def files_upload_view()
+def files_upload_view():
     """Страница загрузки файлов на Яндекс.Диск."""
-    
+    form = UploadPageForm()
+    upload_results = []
+    if form.validate_on_submit():
+        for file in form.files.data:
+            disk_url = upload_to_yandex_disk(file)
+            short = get_unique_short_id()
+            url_map = URLMap(
+                original=disk_url,
+                short=short,
+                original_filename=file.filename,
+            )
+            db.session.add(url_map)
+            upload_results.append(
+                {
+                    'filename': file.filename,
+                    'short': short,
+                    'url_map': url_map
+                }
+            )
+        db.session.commit()
+        return render_template('files.html', form=form, results=upload_results)
+    return render_template('files.html', form=form)

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Загрузка файлов — YaCut{% endblock %}
+
+{% block content %}
+<section class="container my-5 px-4">
+  <h1 class="text-center"><span style="color:red">Ya</span>Cut</h1>
+  <p class="text-center my-4">
+    Загрузите изображения на Яндекс.Диск и получите короткие ссылки
+  </p>
+
+  <div class="container">
+    <div class="row my-3">
+      <div class="col-sm">
+      </div>
+      <div class="col-sm">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-danger" role="alert">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" enctype="multipart/form-data" novalidate>
+          {{ form.hidden_tag() }}
+
+          <div>
+            {{ form.files(class='form-control form-control-lg py-2 mb-3') }}
+            {% if form.files.errors %}
+              {% for error in form.files.errors %}
+                <p><span style="color:red">{{ error }}</span></p>
+              {% endfor %}
+            {% endif %}
+          </div>
+
+          {{ form.submit(class='btn btn-primary') }}
+        </form>
+      </div>
+      <div class="col-sm">
+      </div>
+    </div>
+  </div>
+
+  {% if results %}
+    <div class="container">
+      <div class="row">
+        <div class="col-sm">
+        </div>
+        <div class="col-sm">
+          <h5 class="text-center">Результаты загрузки:</h5>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Файл</th>
+                <th>Короткая ссылка</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in results %}
+                <tr>
+                  <td>{{ item.filename }}</td>
+                  <td>
+                    <a href="{{ url_for('redirect_view', short=item.short, _external=True) }}">
+                      {{ url_for('redirect_view', short=item.short, _external=True) }}
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="col-sm">
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

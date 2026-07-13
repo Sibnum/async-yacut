@@ -24,6 +24,7 @@ class MainPageForm(FlaskForm):
             )
         ]
     )
+    submit = SubmitField('Создать')
 
     def validate_custom_id(self, field):
         """Проверяет зарезервированные имена."""

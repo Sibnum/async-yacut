@@ -37,7 +37,8 @@ async def upload_to_yandex_disk(file):
             data = await response.json()
             upload_url = data['href']
 
-        async with session.put(upload_url, data=file.stream) as response:
+        file_data = file.stream.read()
+        async with session.put(upload_url, data=file_data) as response:
             response.raise_for_status()
 
         async with session.get(

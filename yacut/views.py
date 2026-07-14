@@ -1,3 +1,5 @@
+import asyncio
+
 from flask import render_template, flash, abort, redirect
 from http import HTTPStatus
 
@@ -24,13 +26,15 @@ def index_view():
 
 
 @app.route('/files', methods=['GET', 'POST'])
-def files_upload_view():
+async def files_upload_view():
     """Страница загрузки файлов на Яндекс.Диск."""
     form = UploadPageForm()
     upload_results = []
     if form.validate_on_submit():
-        for file in form.files.data:
-            disk_url = upload_to_yandex_disk(file)
+        tasks = [upload_to_yandex_disk(file) for file in form.files.data]
+        disk_urls = await asyncio.gather(*tasks)
+
+        for file, disk_url in zip(form.files.data, disk_urls):
             short = get_unique_short_id()
             url_map = URLMap(
                 original=disk_url,

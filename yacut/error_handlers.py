@@ -1,25 +1,44 @@
 from http import HTTPStatus
 
-from flask import render_template
+from flask import render_template, jsonify, request
 
 from yacut import app
 
 
+def want_json():
+    """Проверяет, ожидает ли клиент JSON-ответ."""
+    return (
+        request.accept_mimetypes.best_match(['application/json', 'text/html'])
+        == 'application/json'
+    )
+
+
+def is_api_request():
+    """Проверяет, является ли запрос API-вызовом."""
+    return request.path.startswith('/api/')
+
+
 @app.errorhandler(HTTPStatus.NOT_FOUND)
 def not_found_error(error):
-    """Обработчик ошибки 404 — страница не найдена."""
+    if is_api_request() or want_json():
+        return jsonify(
+            message='Запрашиваемый ресурс не найден'
+        ), HTTPStatus.NOT_FOUND
     return render_template(
         'errors.html',
         code=HTTPStatus.NOT_FOUND,
-        description=error.description,
+        description='Страница не найдена',
     ), HTTPStatus.NOT_FOUND
 
 
 @app.errorhandler(HTTPStatus.INTERNAL_SERVER_ERROR)
 def internal_error(error):
-    """Обработчик ошибки 500 — внутренняя ошибка сервера."""
+    if is_api_request() or want_json():
+        return jsonify(
+            message='Внутренняя ошибка сервера'
+        ), HTTPStatus.INTERNAL_SERVER_ERROR
     return render_template(
         'errors.html',
         code=HTTPStatus.INTERNAL_SERVER_ERROR,
-        description=error.description,
+        description='Внутренняя ошибка сервера. Попробуйте позже.',
     ), HTTPStatus.INTERNAL_SERVER_ERROR

@@ -1,3 +1,8 @@
+"""Инициализация приложения YaCut.
+
+Создаёт экземпляр Flask-приложения, подключает базу данных SQLAlchemy,
+миграции Alembic и загружает переменные окружения из .env-файла.
+"""
 from dotenv import load_dotenv
 from flask import Flask
 from flask_migrate import Migrate

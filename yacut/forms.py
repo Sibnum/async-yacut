@@ -1,3 +1,8 @@
+"""WTForms-формы для приложения YaCut.
+
+Содержит формы главной страницы (создание короткой ссылки)
+и страницы загрузки файлов на Яндекс.Диск.
+"""
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileAllowed, MultipleFileField
 from wtforms import StringField, URLField, SubmitField

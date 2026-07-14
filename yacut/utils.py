@@ -3,9 +3,10 @@
 Содержит функции для генерации коротких идентификаторов
 и асинхронной загрузки файлов на Яндекс.Диск.
 """
-import aiohttp
 import secrets
 import string
+
+import aiohttp
 
 from yacut import app
 

@@ -16,4 +16,4 @@ app.config.from_object(Config)
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 
-from yacut import models, views, error_handlers, api_views
+from yacut import api_views, error_handlers, models, views

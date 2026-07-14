@@ -6,19 +6,19 @@
     - /<short> — редирект по короткой ссылке на оригинальный URL.
 """
 import asyncio
-
-from flask import render_template, flash, abort, redirect
 from http import HTTPStatus
 
+from flask import abort, flash, redirect, render_template
+
+from yacut import app, db
 from yacut.forms import MainPageForm, UploadPageForm
 from yacut.models import URLMap
 from yacut.utils import get_unique_short_id, upload_to_yandex_disk
-from yacut import app, db
 
 
 @app.route('/', methods=['GET', 'POST'])
 def index_view():
-    """Обрабатывает отображение главной страницы с созданием короткой ссылки."""
+    """Обрабатывает отображение главной страницы с короткой ссылкой."""
     form = MainPageForm()
     if form.validate_on_submit():
         short = form.custom_id.data or get_unique_short_id()

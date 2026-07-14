@@ -5,10 +5,9 @@
 """
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileAllowed, MultipleFileField
-from wtforms import StringField, URLField, SubmitField
-from wtforms.validators import (
-    InputRequired, Length, Optional, Regexp, ValidationError
-)
+from wtforms import StringField, SubmitField, URLField
+from wtforms.validators import (InputRequired, Length, Optional, Regexp,
+                                ValidationError)
 
 
 class MainPageForm(FlaskForm):

@@ -51,7 +51,7 @@ def create_short_link():
 
         short = custom_id
 
-    url_map = create_url_map(url, short)
+    create_url_map(url, short)
 
     short_link = f'{request.host_url}{short}'
     return jsonify(

@@ -7,7 +7,7 @@
 
 from http import HTTPStatus
 
-from flask import jsonify, request
+from flask import jsonify, request, url_for
 
 from yacut import app
 from yacut.models import URLMap
@@ -53,7 +53,7 @@ def create_short_link():
 
     create_url_map(url, short)
 
-    short_link = f'{request.host_url}{short}'
+    short_link = url_for('redirect_view', short=short, _external=True)
     return jsonify(
         url=url, short_link=short_link
     ), HTTPStatus.CREATED

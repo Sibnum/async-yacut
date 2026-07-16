@@ -9,11 +9,8 @@ import string
 import aiohttp
 
 from yacut import app, db
-from yacut.constants import (
-    DEFAULT_SHORT_ID_LENGTH,
-    YANDEX_DISK_DOWNLOAD_URL,
-    YANDEX_DISK_UPLOAD_URL,
-)
+from yacut.constants import (DEFAULT_SHORT_ID_LENGTH, YANDEX_DISK_DOWNLOAD_URL,
+                             YANDEX_DISK_UPLOAD_URL)
 from yacut.models import URLMap
 
 

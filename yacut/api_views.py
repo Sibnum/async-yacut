@@ -10,8 +10,8 @@ from http import HTTPStatus
 from flask import jsonify, request, url_for
 
 from yacut import app
-from yacut.models import URLMap
 from yacut.constants import MAX_LENGTH_LINK
+from yacut.models import URLMap
 from yacut.shortener import create_url_map, get_unique_short_id
 
 

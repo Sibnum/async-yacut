@@ -9,13 +9,9 @@ from wtforms import StringField, SubmitField, URLField
 from wtforms.validators import (InputRequired, Length, Optional, Regexp,
                                 ValidationError)
 
-from yacut.constants import (
-    ALLOWED_EXTENSIONS,
-    MAX_LENGTH_LINK,
-    MAX_ORIGINAL_LENGTH,
-    MIN_LENGTH_LINK,
-    RESERVED_SHORT_NAMES,
-)
+from yacut.constants import (ALLOWED_EXTENSIONS, MAX_LENGTH_LINK,
+                             MAX_ORIGINAL_LENGTH, MIN_LENGTH_LINK,
+                             RESERVED_SHORT_NAMES)
 
 
 class MainPageForm(FlaskForm):

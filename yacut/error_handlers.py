@@ -4,6 +4,7 @@
 которые возвращают JSON для API-запросов и HTML-шаблон для веб-страниц.
 """
 from http import HTTPStatus
+
 from flask import jsonify, render_template, request
 
 from yacut import app

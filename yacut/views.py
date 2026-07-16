@@ -13,9 +13,8 @@ from flask import abort, flash, redirect, render_template
 from yacut import app, db
 from yacut.forms import MainPageForm, UploadPageForm
 from yacut.models import URLMap
-from yacut.shortener import (
-    create_url_map, get_unique_short_id, upload_to_yandex_disk
-)
+from yacut.shortener import (create_url_map, get_unique_short_id,
+                             upload_to_yandex_disk)
 
 
 @app.route('/', methods=('GET', 'POST'))

@@ -9,18 +9,26 @@ from wtforms import StringField, SubmitField, URLField
 from wtforms.validators import (InputRequired, Length, Optional, Regexp,
                                 ValidationError)
 
+from yacut.constants import (
+    ALLOWED_EXTENSIONS,
+    MAX_LENGTH_LINK,
+    MAX_ORIGINAL_LENGTH,
+    MIN_LENGTH_LINK,
+    RESERVED_SHORT_NAMES,
+)
+
 
 class MainPageForm(FlaskForm):
     """Описывает форму главной страницы."""
 
     original_link = URLField(
         'Добавьте ссылку',
-        validators=[Length(1, 2048), Optional()]
+        validators=[Length(1, MAX_ORIGINAL_LENGTH), Optional()]
     )
     custom_id = StringField(
         'Ваша короткая ссылка',
         validators=[
-            Length(1, 16),
+            Length(MIN_LENGTH_LINK, MAX_LENGTH_LINK),
             Optional(),
             Regexp(
                 r'^[A-Za-z0-9]+$',
@@ -32,7 +40,7 @@ class MainPageForm(FlaskForm):
 
     def validate_custom_id(self, field):
         """Проверяет зарезервированные имена."""
-        if field.data and field.data.lower() in ('files', 'api', 'admin'):
+        if field.data and field.data.lower() in RESERVED_SHORT_NAMES:
             raise ValidationError(
                 'Предложенный вариант короткой ссылки уже существует.'
             )
@@ -45,7 +53,7 @@ class UploadPageForm(FlaskForm):
         validators=[
             InputRequired(message='Выберите хотя бы один файл!'),
             FileAllowed(
-                ['jpg', 'jpeg', 'png', 'gif', 'bmp'],
+                ALLOWED_EXTENSIONS,
                 message=(
                     'Выберите файлы с расширением '
                     '.jpg, .jpeg, .png, .gif или .bmp'

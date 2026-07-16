@@ -2,8 +2,6 @@
 
 Содержит функции для генерации коротких идентификаторов
 и асинхронной загрузки файлов на Яндекс.Диск.
-
-MAX_LENGTH_LINK - Максимальная длина короткой ссылки.
 """
 import secrets
 import string
@@ -11,13 +9,12 @@ import string
 import aiohttp
 
 from yacut import app, db
+from yacut.constants import DEFAULT_SHORT_ID_LENGTH
+from yacut.constants import YANDEX_DISK_DOWNLOAD_URL, YANDEX_DISK_UPLOAD_URL
 from yacut.models import URLMap
 
 
-MAX_LENGTH_LINK = 16
-
-
-def get_unique_short_id(length=6):
+def get_unique_short_id(length=DEFAULT_SHORT_ID_LENGTH):
     """Генерирует уникальный короткий идентификатор заданной длины."""
     characters = string.ascii_letters + string.digits
     return ''.join(secrets.choice(characters) for _ in range(length))
@@ -35,7 +32,7 @@ async def upload_to_yandex_disk(file):
 
     async with aiohttp.ClientSession() as session:
         async with session.get(
-            'https://cloud-api.yandex.net/v1/disk/resources/upload',
+            YANDEX_DISK_UPLOAD_URL,
             headers=headers,
             params=params,
         ) as response:
@@ -48,7 +45,7 @@ async def upload_to_yandex_disk(file):
             response.raise_for_status()
 
         async with session.get(
-            'https://cloud-api.yandex.net/v1/disk/resources/download',
+            YANDEX_DISK_DOWNLOAD_URL,
             headers=headers,
             params={'path': f'/{file.filename}'},
         ) as response:

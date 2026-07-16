@@ -17,20 +17,20 @@ from yacut.utils import get_unique_short_id
 @app.route('/api/id/', methods=('POST',))
 def create_short_link():
     """Создаёт короткую ссылку через API."""
-    data = request.get_json(silent=True)
-    if data is None:
+    request_body = request.get_json(silent=True)
+    if request_body is None:
         return (
             jsonify(message='Отсутствует тело запроса'),
             HTTPStatus.BAD_REQUEST
         )
 
-    url = data.get('url')
+    url = request_body.get('url')
     if not url:
         return jsonify(
             message='"url" является обязательным полем!'
         ), HTTPStatus.BAD_REQUEST
 
-    custom_id = data.get('custom_id')
+    custom_id = request_body.get('custom_id')
 
     if not custom_id:
         short = get_unique_short_id()

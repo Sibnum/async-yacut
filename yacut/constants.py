@@ -13,7 +13,7 @@ MAX_FILENAME_LENGTH = 255
 
 RESERVED_SHORT_NAMES = ('files', 'api', 'admin')
 
-ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'bmp']
+ALLOWED_EXTENSIONS = ('jpg', 'jpeg', 'png', 'gif', 'bmp')
 
 YANDEX_DISK_UPLOAD_URL = (
     'https://cloud-api.yandex.net/v1/disk/resources/upload'

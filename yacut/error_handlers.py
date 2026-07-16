@@ -1,10 +1,9 @@
 """Обработчики ошибок HTTP для приложения YaCut.
 
-Содержит кастомные обработчики для ошибок 404 и 500,
+Содержит кастомные обработчики для ошибок NOT_FOUND и INTERNAL_SERVER_ERROR,
 которые возвращают JSON для API-запросов и HTML-шаблон для веб-страниц.
 """
 from http import HTTPStatus
-
 from flask import jsonify, render_template, request
 
 from yacut import app
@@ -13,7 +12,7 @@ from yacut import app
 def want_json():
     """Проверяет, ожидает ли клиент JSON-ответ."""
     return (
-        request.accept_mimetypes.best_match(['application/json', 'text/html'])
+        request.accept_mimetypes.best_match(('application/json', 'text/html'))
         == 'application/json'
     )
 

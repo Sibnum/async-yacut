@@ -68,4 +68,4 @@ def get_original_link(short_id):
             message='Указанный id не найден'
         ), HTTPStatus.NOT_FOUND
 
-    return jsonify(url=url_map.original), HTTPStatus.OK
+    return jsonify(url=url_map.original)

@@ -18,7 +18,7 @@ from yacut.utils import (
 )
 
 
-@app.route('/', methods=['GET', 'POST'])
+@app.route('/', methods=('GET', 'POST'))
 def index_view():
     """Обрабатывает отображение главной страницы с короткой ссылкой."""
     form = MainPageForm()
@@ -32,7 +32,7 @@ def index_view():
     return render_template('index.html', form=form)
 
 
-@app.route('/files', methods=['GET', 'POST'])
+@app.route('/files', methods=('GET', 'POST'))
 async def files_upload_view():
     """Страница загрузки файлов на Яндекс.Диск."""
     form = UploadPageForm()

@@ -14,7 +14,7 @@ from yacut.models import URLMap
 from yacut.utils import get_unique_short_id
 
 
-@app.route('/api/id/', methods=['POST'])
+@app.route('/api/id/', methods=('POST',))
 def create_short_link():
     """Создаёт короткую ссылку через API."""
     data = request.get_json(silent=True)
@@ -61,7 +61,7 @@ def create_short_link():
     ), HTTPStatus.CREATED
 
 
-@app.route('/api/id/<string:short_id>/', methods=['GET'])
+@app.route('/api/id/<string:short_id>/', methods=('GET',))
 def get_original_link(short_id):
     """Возвращает оригинальную ссылку по короткому ID."""
     url_map = URLMap.query.filter_by(short=short_id).first()

@@ -13,7 +13,9 @@ from flask import abort, flash, redirect, render_template
 from yacut import app, db
 from yacut.forms import MainPageForm, UploadPageForm
 from yacut.models import URLMap
-from yacut.utils import get_unique_short_id, upload_to_yandex_disk
+from yacut.utils import (
+    create_url_map, get_unique_short_id, upload_to_yandex_disk
+)
 
 
 @app.route('/', methods=['GET', 'POST'])
@@ -25,9 +27,7 @@ def index_view():
         if URLMap.query.filter_by(short=short).first() is not None:
             flash('Предложенный вариант короткой ссылки уже существует.')
             return render_template('index.html', form=form)
-        url_map = URLMap(original=form.original_link.data, short=short)
-        db.session.add(url_map)
-        db.session.commit()
+        url_map = create_url_map(form.original_link.data, short)
         return render_template('index.html', form=form, url_map=url_map)
     return render_template('index.html', form=form)
 
@@ -43,12 +43,12 @@ async def files_upload_view():
 
         for file, disk_url in zip(form.files.data, disk_urls):
             short = get_unique_short_id()
-            url_map = URLMap(
-                original=disk_url,
-                short=short,
-                original_filename=file.filename,
+            url_map = create_url_map(
+                disk_url,
+                short,
+                file.filename,
+                commit=False
             )
-            db.session.add(url_map)
             upload_results.append(
                 {
                     'filename': file.filename,

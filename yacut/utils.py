@@ -2,13 +2,19 @@
 
 Содержит функции для генерации коротких идентификаторов
 и асинхронной загрузки файлов на Яндекс.Диск.
+
+MAX_LENGTH_LINK - Максимальная длина короткой ссылки.
 """
 import secrets
 import string
 
 import aiohttp
 
-from yacut import app
+from yacut import app, db
+from yacut.models import URLMap
+
+
+MAX_LENGTH_LINK = 16
 
 
 def get_unique_short_id(length=6):
@@ -49,3 +55,26 @@ async def upload_to_yandex_disk(file):
             response.raise_for_status()
             data = await response.json()
             return data['href']
+
+
+def create_url_map(original, short, original_filename=None, commit=True):
+    """Создаёт и опционально коммитит в БД запись URLMap.
+
+    Параметры:
+        original — оригинальный URL.
+        short — короткий идентификатор.
+        original_filename — оригинальное имя файла (опционально).
+        commit — если True (по умолчанию), выполняет db.session.commit().
+
+    Возвращает:
+        Созданный экземпляр URLMap.
+    """
+    url_map = URLMap(
+        original=original,
+        short=short,
+        original_filename=original_filename,
+    )
+    db.session.add(url_map)
+    if commit:
+        db.session.commit()
+    return url_map

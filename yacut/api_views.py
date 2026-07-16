@@ -9,9 +9,9 @@ from http import HTTPStatus
 
 from flask import jsonify, request
 
-from yacut import app, db
+from yacut import app
 from yacut.models import URLMap
-from yacut.utils import get_unique_short_id
+from yacut.utils import create_url_map, get_unique_short_id, MAX_LENGTH_LINK
 
 
 @app.route('/api/id/', methods=('POST',))
@@ -38,7 +38,7 @@ def create_short_link():
         if (
             not custom_id.isascii()
             or not custom_id.isalnum()
-            or len(custom_id) > 16
+            or len(custom_id) > MAX_LENGTH_LINK
         ):
             return jsonify(
                 message='Указано недопустимое имя для короткой ссылки'
@@ -51,9 +51,7 @@ def create_short_link():
 
         short = custom_id
 
-    url_map = URLMap(original=url, short=short)
-    db.session.add(url_map)
-    db.session.commit()
+    url_map = create_url_map(url, short)
 
     short_link = f'{request.host_url}{short}'
     return jsonify(
